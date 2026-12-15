@@ -94,6 +94,51 @@ exports.board = asyncHandler(async (req, res) => {
   res.json({ success: true, data });
 });
 
+exports.schedule = asyncHandler(async (req, res) => {
+  const applications = await Application.find({ userId: req.user._id })
+    .select('company role status deadline assessmentDate interviewDate')
+    .lean();
+  const data = [];
+
+  for (const application of applications) {
+    const base = {
+      applicationId: String(application._id),
+      company: application.company,
+      role: application.role,
+      status: application.status || 'Applied',
+    };
+    if (application.deadline) {
+      data.push({
+        ...base,
+        id: `${application._id}-deadline`,
+        type: 'deadline',
+        scheduledAt: application.deadline,
+        dateOnly: true,
+      });
+    }
+    if (application.assessmentDate) {
+      data.push({
+        ...base,
+        id: `${application._id}-assessment`,
+        type: 'assessment',
+        scheduledAt: application.assessmentDate.toISOString(),
+        dateOnly: false,
+      });
+    }
+    if (application.interviewDate) {
+      data.push({
+        ...base,
+        id: `${application._id}-interview`,
+        type: 'interview',
+        scheduledAt: application.interviewDate.toISOString(),
+        dateOnly: false,
+      });
+    }
+  }
+
+  res.json({ success: true, data });
+});
+
 exports.create = asyncHandler(async (req, res) => {
   const { set } = pick(req.body);
   const data = await Application.create({ ...set, userId: req.user._id });

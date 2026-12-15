@@ -59,6 +59,24 @@ a:hover { color: var(--accent-h); }
 .status-history li { display: flex; justify-content: space-between; gap: 16px; padding: 0 0 12px 12px; }
 .status-history time { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .status-history p { margin: 8px 0; }
+.schedule-retry { margin-left: auto; }
+.stats.schedule-summary { grid-template-columns: repeat(3, 1fr); margin-bottom: 18px; }
+.schedule-filters { display: grid; grid-template-columns: repeat(2, minmax(180px, 240px)); gap: 12px; margin-bottom: 18px; }
+.schedule-filters .field { margin-bottom: 0; }
+.schedule-agenda { max-width: 900px; }
+.schedule-day + .schedule-day { margin-top: 24px; }
+.schedule-day > h2 { margin-bottom: 8px; }
+.schedule-day-events { display: flex; flex-direction: column; gap: 8px; }
+.schedule-event { display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr) max-content max-content; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; }
+.schedule-category { display: inline-flex; width: fit-content; border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: 500; }
+.schedule-deadline .schedule-category { background: #E4EDE7; color: #315C45; }
+.schedule-assessment .schedule-category { background: #F5EFDF; color: #7D6424; }
+.schedule-interview .schedule-category { background: #E6EDF4; color: #38587F; }
+.schedule-event-main { min-width: 0; }
+.schedule-event-main .row-title { display: block; overflow: hidden; text-overflow: ellipsis; }
+.schedule-event time { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.schedule-event.is-overdue { border-color: #E8C9C9; border-left: 3px solid var(--error); }
+.schedule-overdue { color: var(--error); font-size: 12px; font-weight: 500; white-space: nowrap; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r); border: 1px solid transparent; font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap; }
@@ -168,5 +186,11 @@ tbody tr:hover { background: #FBFBF9; }
 @media (max-width: 480px) {
   .applications-pagination { align-items: flex-start; flex-direction: column; }
   .status-history li { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .schedule-filters { grid-template-columns: 1fr; }
+  .schedule-event { grid-template-columns: 1fr auto; gap: 6px 10px; }
+  .schedule-category { grid-column: 1; }
+  .schedule-event-main { grid-column: 1 / -1; }
+  .schedule-event time { grid-column: 1; }
+  .schedule-overdue { grid-column: 2; grid-row: 3; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }

@@ -7,6 +7,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Applications from './pages/Applications';
 import Board from './pages/Board';
+import Schedule from './pages/Schedule';
 import ApplicationDetails from './pages/ApplicationDetails';
 import NotFound from './pages/NotFound';
 
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/applications" element={<Applications />} />
         <Route path="/board" element={<Board />} />
+        <Route path="/schedule" element={<Schedule />} />
         <Route path="/applications/:id" element={<ApplicationDetails />} />
       </Route>
       <Route path="*" element={<NotFound />} />

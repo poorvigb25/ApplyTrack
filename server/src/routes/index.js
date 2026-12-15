@@ -21,6 +21,7 @@ router.post('/auth/logout', authCtrl.logout);
 router.get('/auth/me', auth, authCtrl.me);
 
 router.get('/dashboard', auth, dashboard.summary);
+router.get('/schedule', auth, apps.schedule);
 
 router.use('/applications', auth);
 router.route('/applications').get(apps.list).post(apps.create);
