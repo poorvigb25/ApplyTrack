@@ -3,6 +3,14 @@ const { Schema, model } = require('mongoose');
 const EMPLOYMENT_TYPES = ['Internship', 'Full-time', 'Part-time', 'Contract'];
 const STATUSES = ['Applied', 'Assessment', 'Interview', 'Awaiting Result', 'Offered', 'Accepted', 'Rejected', 'Withdrawn'];
 const PRIORITIES = ['Low', 'Medium', 'High'];
+const statusHistorySchema = new Schema(
+  {
+    previousStatus: { type: String, enum: { values: STATUSES, message: 'Invalid previous status' }, required: true },
+    newStatus: { type: String, enum: { values: STATUSES, message: 'Invalid new status' }, required: true },
+    changedAt: { type: Date, required: true },
+  },
+  { _id: false }
+);
 
 const isoDay = {
   type: String,
@@ -21,6 +29,7 @@ const applicationSchema = new Schema(
     role: text(120, { required: [true, 'Job role is required'] }),
     employmentType: { type: String, enum: { values: EMPLOYMENT_TYPES, message: 'Invalid employment type' } },
     status: { type: String, enum: { values: STATUSES, message: 'Invalid status' }, default: 'Applied' },
+    statusHistory: { type: [statusHistorySchema], default: [] },
     priority: { type: String, enum: { values: PRIORITIES, message: 'Invalid priority' }, default: 'Medium' },
     source: text(120),
     location: text(120),
@@ -56,4 +65,6 @@ applicationSchema.set('toJSON', {
 });
 
 module.exports = model('Application', applicationSchema);
+module.exports.EMPLOYMENT_TYPES = EMPLOYMENT_TYPES;
 module.exports.STATUSES = STATUSES;
+module.exports.PRIORITIES = PRIORITIES;

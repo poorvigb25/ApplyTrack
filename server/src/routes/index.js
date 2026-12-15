@@ -24,6 +24,7 @@ router.get('/dashboard', auth, dashboard.summary);
 
 router.use('/applications', auth);
 router.route('/applications').get(apps.list).post(apps.create);
+router.get('/applications/board', apps.board);
 router.route('/applications/:id').get(apps.get).patch(apps.update).delete(apps.remove);
 
 module.exports = router;

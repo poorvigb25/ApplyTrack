@@ -57,6 +57,9 @@ export default function ApplicationDetails() {
     ['Assessment', app.assessmentDate && fmtDateTime(app.assessmentDate)], ['Interview', app.interviewDate && fmtDateTime(app.interviewDate)],
     ['Compensation', app.compensation],
   ];
+  const history = [...(app.statusHistory || [])].sort(
+    (a, b) => new Date(a.changedAt).getTime() - new Date(b.changedAt).getTime()
+  );
 
   return (
     <>
@@ -97,6 +100,21 @@ export default function ApplicationDetails() {
           <dd className="notes">{app.notes || '—'}</dd>
         </div>
       </div>
+      <section className="status-history" aria-labelledby="status-history-title">
+        <h2 id="status-history-title">Status history</h2>
+        {history.length ? (
+          <ol>
+            {history.map((entry, index) => (
+              <li key={`${entry.changedAt}-${index}`}>
+                <span>{entry.previousStatus} → {entry.newStatus}</span>
+                <time dateTime={entry.changedAt}>{fmtDateTime(entry.changedAt)}</time>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="meta">No status changes recorded.</p>
+        )}
+      </section>
       {editing && <ApplicationForm initial={app} onSubmit={save} onClose={() => setEditing(false)} />}
       {confirming && (
         <ConfirmDialog title="Delete application?" message={`${app.role} at ${app.company} will be permanently removed.`} onConfirm={remove} onCancel={() => setConfirming(false)} />

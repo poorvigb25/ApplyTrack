@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Briefcase, LogOut } from 'lucide-react';
+import { LayoutDashboard, Briefcase, LayoutGrid, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Sidebar({ open, onNavigate }) {
@@ -11,6 +11,7 @@ export default function Sidebar({ open, onNavigate }) {
       <nav onClick={onNavigate}>
         <NavLink to="/dashboard" className={link}><LayoutDashboard size={16} />Dashboard</NavLink>
         <NavLink to="/applications" className={link}><Briefcase size={16} />Applications</NavLink>
+        <NavLink to="/board" className={link}><LayoutGrid size={16} />Board</NavLink>
       </nav>
       <div className="sidebar-foot">
         <div className="user" title={user.email}>{user.name}</div>

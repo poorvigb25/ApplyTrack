@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Applications from './pages/Applications';
+import Board from './pages/Board';
 import ApplicationDetails from './pages/ApplicationDetails';
 import NotFound from './pages/NotFound';
 
@@ -32,6 +33,7 @@ export default function App() {
       <Route element={<Protected />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/applications" element={<Applications />} />
+        <Route path="/board" element={<Board />} />
         <Route path="/applications/:id" element={<ApplicationDetails />} />
       </Route>
       <Route path="*" element={<NotFound />} />
