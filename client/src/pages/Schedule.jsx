@@ -5,42 +5,13 @@ import ErrorNotice from '../components/ErrorNotice';
 import Loading from '../components/Loading';
 import api, { errorMessage } from '../services/api';
 import { fmtDateTime, fmtDay } from '../services/format';
+import { filterScheduleEvents, groupScheduleEvents, prepareScheduleEvents, summarizeScheduleEvents } from '../services/schedule';
 
-const CLOSED_STATUSES = new Set(['Accepted', 'Rejected', 'Withdrawn']);
 const EVENT_LABELS = {
   deadline: 'Application deadline',
   assessment: 'Assessment',
   interview: 'Interview',
 };
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-const localDayEnd = (dateOnly) => {
-  const [year, month, day] = dateOnly.split('-').map(Number);
-  return new Date(year, month - 1, day, 23, 59, 59, 999);
-};
-
-const localDayKey = (date) => [
-  date.getFullYear(),
-  String(date.getMonth() + 1).padStart(2, '0'),
-  String(date.getDate()).padStart(2, '0'),
-].join('-');
-
-const localDateFromKey = (key) => {
-  const [year, month, day] = key.split('-').map(Number);
-  return new Date(year, month - 1, day, 12);
-};
-
-const groupLabel = (key, today, tomorrow) => {
-  if (key === today) return 'Today';
-  if (key === tomorrow) return 'Tomorrow';
-  return localDateFromKey(key).toLocaleDateString(undefined, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
-};
-
 export default function Schedule() {
   const [events, setEvents] = useState(null);
   const [eventType, setEventType] = useState('all');
@@ -67,40 +38,10 @@ export default function Schedule() {
   }, [reload]);
 
   const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const tomorrowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const todayKey = localDayKey(todayStart);
-  const tomorrowKey = localDayKey(tomorrowStart);
-  const weekLimit = new Date(now.getTime() + 7 * DAY_MS);
-  const monthLimit = new Date(now.getTime() + 30 * DAY_MS);
-  const prepared = (events || []).map((event) => {
-    const dueAt = event.dateOnly ? localDayEnd(event.scheduledAt) : new Date(event.scheduledAt);
-    return {
-      ...event,
-      dueAt,
-      dayKey: localDayKey(dueAt),
-      overdue: dueAt < now && !CLOSED_STATUSES.has(event.status),
-    };
-  });
-  const summary = {
-    today: prepared.filter((event) => event.dayKey === todayKey).length,
-    upcoming: prepared.filter((event) => event.dueAt > now && event.dueAt <= weekLimit).length,
-    overdue: prepared.filter((event) => event.overdue).length,
-  };
-  const visibleEvents = prepared.filter((event) => {
-    if (eventType !== 'all' && event.type !== eventType) return false;
-    if (period === 'today') return event.dayKey === todayKey;
-    if (period === 'next7') return event.dueAt >= now && event.dueAt <= weekLimit;
-    if (period === 'next30') return event.dueAt >= now && event.dueAt <= monthLimit;
-    if (period === 'overdue') return event.overdue;
-    return true;
-  }).sort((a, b) => a.dueAt - b.dueAt);
-  const groups = visibleEvents.reduce((result, event) => {
-    const last = result[result.length - 1];
-    if (!last || last.key !== event.dayKey) result.push({ key: event.dayKey, events: [event] });
-    else last.events.push(event);
-    return result;
-  }, []);
+  const prepared = prepareScheduleEvents(events || [], now);
+  const summary = summarizeScheduleEvents(prepared, now);
+  const visibleEvents = filterScheduleEvents(prepared, { eventType, period }, now);
+  const groups = groupScheduleEvents(visibleEvents, now);
 
   return (
     <>
@@ -149,8 +90,8 @@ export default function Schedule() {
           ) : (
             <div className="schedule-agenda">
               {groups.map((group) => (
-                <section key={group.key} className="schedule-day" aria-label={groupLabel(group.key, todayKey, tomorrowKey)}>
-                  <h2>{groupLabel(group.key, todayKey, tomorrowKey)}</h2>
+                <section key={group.key} className="schedule-day" aria-label={group.label}>
+                  <h2>{group.label}</h2>
                   <div className="schedule-day-events">
                     {group.events.map((event) => (
                       <article key={event.id} className={`schedule-event schedule-${event.type}${event.overdue ? ' is-overdue' : ''}`}>
