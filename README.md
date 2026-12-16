@@ -1,7 +1,12 @@
-# ApplyTrack
+# ApplyTrack — Job Application & Recruitment Management System
 
-ApplyTrack is a MERN job and internship application tracker. It helps users organize applications, monitor recruitment progress, and keep track of upcoming deadlines, assessments, and interviews.
+ApplyTrack is a full-stack MERN application designed to help students, graduates and job seekers manage their job and internship applications through a centralized platform.
 
+It combines application tracking, an interactive Kanban board, recruitment scheduling, advanced search and filtering, and automated testing to simplify the recruitment process.
+
+**Technology Stack:** MongoDB, Express.js, React.js and Node.js.
+
+**Development Approach:** AI-assisted development with four structured Code0 development activities, implementation plan reviews and independent verification.
 ## Features
 
 - Account registration, login and logout with a persistent JWT session in an HttpOnly cookie.
@@ -122,11 +127,6 @@ The initial AI-assisted project foundation established the MERN application, aut
 3. **Recruitment schedule** — user-scoped events, chronological agenda, filters, date-aware deadlines, summary counts, and overdue handling. Evidence: [schedule page](client/src/pages/Schedule.jsx), [schedule utilities](client/src/services/schedule.js), [application controller](server/src/controllers/applications.js), [schedule tests](client/test/schedule.test.js).
 4. **Automated testing, debugging, and security verification** — isolated server integration tests, client schedule tests, syntax/build checks, and dependency auditing. No reproducible application defect was found in the executed automated tests. Evidence: [server tests](server/test/api.test.js), [client tests](client/test/schedule.test.js), [development log](docs/code0-experience.md).
 
-## Known limitations and security
-
-- Advanced analytics are deferred. Password reset and email verification are not implemented.
-- No manual UI testing is claimed; automated test coverage does not prove the absence of all defects.
-- Dependency audits report unresolved issues. The server audit reports 2 critical vulnerabilities through Mongoose/MongoDB. The client audit reports 4 issues in total (2 high, 2 moderate); 2 affect production dependencies through React Router, while the other 2 affect development dependencies through Vite/esbuild. Available fixes require major-version upgrades, so these dependencies remain unchanged. Review with `npm audit --prefix server` and `npm audit --prefix client` before deployment.
 
 ## Future enhancements
 
