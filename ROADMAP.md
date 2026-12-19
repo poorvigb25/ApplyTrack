@@ -1,6 +1,6 @@
 # Roadmap: Code0 activities
 
-The foundation and the first three activities are complete. Advanced Analytics is intentionally deferred; Activity 5 is the final planned development activity.
+The foundation and the first three activities are complete. Advanced Analytics is intentionally deferred; Activity 4 is the final planned development activity.
 
 1. **Search, filtering, sorting and pagination (complete)**: search by company and role; filter by status, priority and employment type; server-side pagination; sort by application date and company name; debounced search.
 2. **Kanban board and status history (complete)**: status columns, drag-and-drop, status history tracking, atomic status and history updates, rollback on failed requests.
