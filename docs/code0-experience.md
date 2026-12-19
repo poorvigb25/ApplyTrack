@@ -196,7 +196,7 @@ This result indicates that the executed test cases passed; it does not establish
 
 
 ### Final Outcome
-Activity 5 introduced automated testing and security verification to ApplyTrack.
+Activity 4 introduced automated testing and security verification to ApplyTrack.
 
 All 12 automated tests passed, both server syntax checks succeeded and the client production build completed successfully.
 
