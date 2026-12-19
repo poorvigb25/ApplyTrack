@@ -1,5 +1,3 @@
-# Code0 experience log
-## Activity 1: Search, filtering, sorting and pagination
 # Code0 AI Development Experience
 
 ## Activity 1: Search, Filtering, Sorting and Pagination
