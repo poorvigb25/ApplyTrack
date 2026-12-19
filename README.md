@@ -115,8 +115,15 @@ The server tests use an isolated in-memory MongoDB and Supertest; they do not us
 **Recorded verification:** 8 server tests passed and 4 client tests passed; 0 failures and 0 skipped tests. The production build succeeded, as did both recorded server syntax checks. These are automated results; Code0 did not perform manual UI testing.
 
 ## Screenshots
+<img width="1530" height="950" alt="Screenshot 2026-12-19 183831" src="https://github.com/user-attachments/assets/d1e3b72b-a36f-492e-8aa1-ad2246a9472f" />
+<img width="1527" height="862" alt="Screenshot 2026-12-19 184722" src="https://github.com/user-attachments/assets/e1cf470f-a4b5-4969-8bf0-d09e7e05b2b8" />
+<img width="1515" height="867" alt="Screenshot 2026-12-19 184836" src="https://github.com/user-attachments/assets/df4d9244-39b5-426f-8722-dd70f814ffdc" />
+<img width="1526" height="847" alt="Screenshot 2026-12-19 184856" src="https://github.com/user-attachments/assets/155949e4-6f21-47e1-9b1a-33cd43c0d1ba" />
+<img width="1523" height="938" alt="Screenshot 2026-12-19 184927" src="https://github.com/user-attachments/assets/fa472a2e-d557-4162-86f2-e4aa46221609" />
+<img width="1495" height="952" alt="Screenshot 2026-12-19 184943" src="https://github.com/user-attachments/assets/ae3a753f-306b-4cd6-ad8f-b56f5f4916df" />
 
-No application screenshot files are present in this repository checkout. Genuine screenshots can be added here when available; image links are intentionally omitted rather than pointing to files that do not exist.
+
+
 
 ## AI development experience
 
